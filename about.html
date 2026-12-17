@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Prairie Wind Ranch</title>
+
+  <link rel="stylesheet" href="app.css">
+
+  <style>
+    /* ABOUT PAGE */
+    .about-page {
+      background: #fffaf0;
+      color: #183a2c;
+    }
+
+    /* NAVIGATION */
+    .about-header {
+      background: #102b20;
+      border-bottom: 2px solid #d4af70;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .about-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #d4af70;
+      text-decoration: none;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .about-brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .about-nav {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .about-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .about-nav a:hover,
+    .about-nav a.active {
+      color: #d4af70;
+    }
+
+    /* ABOUT BANNER */
+    .about-banner {
+      width: 100%;
+      height: 430px;
+      background-image: url("images/about-banner.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* INTRODUCTION */
+.about-introduction {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 100px 25px;
+  text-align: center;
+  background: var(--forest-dark);
+}
+
+.about-introduction h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.about-introduction p {
+  max-width: 850px;
+  margin: 0 auto 20px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--gold-light);
+}
+    /* STORY SECTIONS */
+    .about-story {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 55px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .about-story img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-story h2 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      color: #173d2c;
+      margin-bottom: 20px;
+    }
+
+    .about-story p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    /* SECOND STORY SECTION */
+    .about-story.alternate {
+      background: #f3eddf;
+      max-width: 100%;
+      padding: 75px max(30px, calc((100% - 1200px) / 2));
+    }
+
+    /* CLOSING MESSAGE */
+    .about-closing {
+      background: #173d2c;
+      text-align: center;
+      padding: 80px 25px;
+    }
+
+    .about-closing h2 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      color: #d4af70;
+      margin-bottom: 20px;
+    }
+
+    .about-closing p {
+      max-width: 750px;
+      margin: 0 auto 28px;
+      color: #fffaf0;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .about-button {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #d4af70;
+      color: #173d2c;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .about-button:hover {
+      background: #f0d49c;
+    }
+
+    /* FOOTER */
+    .about-footer {
+      background: #102b20;
+      color: #fffaf0;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-brand {
+        font-size: 21px;
+      }
+
+      .about-nav {
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .about-banner {
+        height: 260px;
+        background-size: cover;
+      }
+
+      .about-introduction h1 {
+        font-size: 31px;
+      }
+
+      .about-story,
+      .about-story.alternate {
+        grid-template-columns: 1fr;
+        padding: 40px 22px;
+        gap: 25px;
+      }
+
+      .about-story h2 {
+        font-size: 29px;
+      }
+
+      .about-closing h2 {
+        font-size: 29px;
+      }
+    }
+    /* HAMBURGER MENU BUTTON — HIDDEN ON DESKTOP */
+.about-menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #d4af70;
+  color: #d4af70;
+  font-size: 24px;
+  line-height: 1;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.about-menu-toggle:hover {
+  background: #d4af70;
+  color: #102b20;
+}
+
+/* MOBILE — SHOW THE BUTTON, HIDE THE LINKS UNTIL OPEN */
+@media (max-width: 768px) {
+  .about-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .about-menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .about-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 0 5px;
+  }
+
+  .about-nav.active {
+    display: flex;
+  }
+
+  .about-nav a {
+    display: block;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+  </style>
+</head>
+
+<body class="about-page">
+
+  <!-- HEADER -->
+  <header class="about-header">
+
+    <a href="index.html" class="about-brand">
+      <img src="images/logo.png" alt="Prairie Wind Ranch Logo">
+      <span>Prairie Wind Ranch</span>
+    </a>
+<button class="about-menu-toggle"
+        id="aboutMenuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="aboutNav">
+  ☰
+</button>
+    <nav class="about-nav" id="aboutNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+    <a href="about.html" class="active" aria-current="page">About Us</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- ABOUT US BANNER -->
+    <section
+      class="about-banner"
+      role="img"
+      aria-label="Prairie Wind Ranch About Us banner with horses, carriage, bridge, stream and stone windmill">
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="about-introduction">
+
+      <h1>Welcome to Prairie Wind Ranch</h1>
+
+      <p>
+        Nestled in the beautiful countryside of Ontario, Canada,
+        Prairie Wind Ranch is a peaceful retreat where nature,
+        tradition, and the timeless beauty of country living
+        come together.
+      </p>
+
+      <p>
+        From our magnificent horses and charming farm animals
+        to our scenic landscapes and welcoming atmosphere,
+        every corner of our ranch celebrates the simple
+        pleasures of rural life.
+      </p>
+
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="about-story">
+
+      <div>
+        <img
+          src="images/carriage-transport.png"
+          alt="Traditional horse-drawn carriage at Prairie Wind Ranch"
+          loading="lazy">
+      </div>
+
+      <div>
+        <h2>Our Story</h2>
+
+        <p>
+          Prairie Wind Ranch was imagined as a place where
+          the beauty of the countryside could be enjoyed,
+          appreciated, and shared.
+        </p>
+
+        <p>
+          Inspired by traditional country estates, our ranch
+          brings together elegant architecture, peaceful
+          landscapes, beautiful horses, and the warmth
+          of rural hospitality.
+        </p>
+
+        <p>
+          Our horse-drawn carriage experiences reflect
+          our appreciation for timeless traditions,
+          offering a charming way to discover the
+          natural beauty surrounding the ranch.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- HORSES AND TRANSPORTATION -->
+    <section class="about-story alternate">
+
+      <div>
+        <h2>Our Horses, Our Pride</h2>
+
+        <p>
+          Horses are at the heart of Prairie Wind Ranch.
+          Their beauty, strength, and gentle spirit
+          are an essential part of our countryside identity.
+        </p>
+
+        <p>
+          From comfortable stables and open pastures
+          to thoughtfully planned transportation,
+          our vision is to provide an environment
+          where the well-being of our horses
+          always comes first.
+        </p>
+
+        <p>
+          Whether enjoying a peaceful afternoon
+          among the paddocks or admiring our
+          traditional countryside transportation,
+          visitors can discover the special bond
+          between horses and ranch life.
+        </p>
+      </div>
+
+      <div>
+        <img
+          src="images/about-center-picture.png"
+          alt="Horse transportation vehicle at Prairie Wind Ranch"
+          loading="lazy">
+      </div>
+
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+    <section class="about-closing">
+
+      <h2>Experience the Beauty of Country Living</h2>
+
+      <p>
+        At Prairie Wind Ranch, every winding pathway,
+        peaceful pasture, and countryside sunset
+        tells a story of nature, tradition,
+        and unforgettable moments.
+      </p>
+
+      <a href="gallery.html" class="about-button">
+        Explore Our Gallery
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="about-footer">
+    <p>&copy; 2026 Prairie Wind Ranch. All Rights Reserved.</p>
+  </footer>
+<script>
+  const menuButton = document.getElementById("aboutMenuToggle");
+  const navigation = document.getElementById("aboutNav");
+
+  menuButton.addEventListener("click", function () {
+  const isOpen = navigation.classList.toggle("active");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+</script>
+</body>
+</html>

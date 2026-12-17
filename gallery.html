@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Explore the beauty of Prairie Wind Ranch through our estate, horses, stables, farm animals, and countryside experiences."
+  >
+
+  <title>Our Gallery | Prairie Wind Ranch</title>
+
+  <link rel="stylesheet" href="app.css">
+
+  <style>
+    /* =========================================
+       PRAIRIE WIND RANCH — GALLERY PAGE
+       ========================================= */
+
+    .ranch-gallery-page {
+      background: #fffaf0;
+      color: #173b2b;
+      min-height: 100vh;
+    }
+
+    .ranch-gallery-page * {
+      box-sizing: border-box;
+    }
+    .gallery-introduction {
+  width: 100%;
+  min-height: 550px;
+  padding: 0;
+  background-image: url("images/gallery-banner.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+    .gallery-eyebrow {
+      display: block;
+      color: #d4af70;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .gallery-introduction h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.15;
+      color: #f5dfb4;
+      margin: 0 0 25px;
+    }
+
+    .gallery-introduction p {
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 16px;
+      color: #f4eee2;
+    }
+
+    .gallery-main {
+      width: min(1200px, 92%);
+      margin: auto;
+      padding: 80px 0 110px;
+    }
+
+    .gallery-category {
+      margin-bottom: 85px;
+    }
+
+   .gallery-category-heading {
+  background: var(--forest-dark);
+  text-align: center;
+  padding: 65px 25px;
+  margin-bottom: 40px;
+  border-radius: 12px;
+}
+
+
+.gallery-category-heading span {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.gallery-category-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--gold);
+  margin: 0 0 18px;
+}
+
+.gallery-category-heading h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.gallery-category-heading p {
+  max-width: 700px;
+  margin: auto;
+  color: var(--gold-light);
+  line-height: 1.8;
+}
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .gallery-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery-photo-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #e8e6dc;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .gallery-photo-button img {
+      display: block;
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.055);
+    }
+
+    .gallery-photo-button::after {
+      content: "VIEW PHOTO +";
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(18, 52, 38, 0.92);
+      color: #fff;
+      padding: 12px 17px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+
+    .gallery-card-content {
+      padding: 28px 28px 34px;
+    }
+
+    .gallery-card-content h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      color: #173b2b;
+      margin: 0 0 14px;
+    }
+
+    .gallery-card-content p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    /* =========================================
+       LIGHTBOX
+       ========================================= */
+
+    .ranch-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.94);
+      padding: 70px 70px 40px;
+    }
+
+    .ranch-lightbox.is-open {
+      display: flex;
+    }
+
+    .ranch-lightbox-content {
+      width: min(1050px, 100%);
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ranch-lightbox-image {
+      display: block;
+      max-width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+
+    .ranch-lightbox-caption {
+      color: #fffaf0;
+      text-align: center;
+      max-width: 800px;
+      margin-top: 20px;
+      overflow-y: auto;
+    }
+
+    .ranch-lightbox-caption h3 {
+      color: #d4af70;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      margin: 0 0 10px;
+    }
+
+    .ranch-lightbox-caption p {
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .ranch-lightbox-close,
+    .ranch-lightbox-arrow {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      background: rgba(15, 45, 31, 0.85);
+      color: white;
+      width: 48px;
+      height: 48px;
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ranch-lightbox-close {
+      top: 18px;
+      right: 22px;
+    }
+
+    .ranch-lightbox-prev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .ranch-lightbox-next {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .ranch-lightbox-close:hover,
+    .ranch-lightbox-arrow:hover {
+      background: #b58d52;
+    }
+
+    .ranch-lightbox-close:focus-visible,
+    .ranch-lightbox-arrow:focus-visible,
+    .gallery-photo-button:focus-visible {
+      outline: 3px solid #d4af70;
+      outline-offset: 4px;
+    }
+
+    .gallery-footer {
+  background: #102e20;
+  color: #fffaf0;
+  text-align: center;
+  padding: 55px 20px;
+  font-size: 13px;
+}
+
+    /* =========================================
+       MOBILE
+       ========================================= */
+
+    @media (max-width: 768px) {
+      .gallery-introduction {
+        padding: 65px 20px;
+      }
+
+      .gallery-main {
+        padding: 55px 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .gallery-photo-button img {
+        height: 270px;
+      }
+
+      .gallery-category {
+        margin-bottom: 65px;
+      }
+
+      .ranch-lightbox {
+        padding: 75px 18px 85px;
+      }
+
+      .ranch-lightbox-image {
+        max-height: 50vh;
+      }
+
+      .ranch-lightbox-arrow {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+      }
+
+      .ranch-lightbox-prev {
+        left: calc(50% - 65px);
+      }
+
+      .ranch-lightbox-next {
+        right: calc(50% - 65px);
+      }
+
+      .ranch-lightbox-caption h3 {
+        font-size: 21px;
+      }
+
+      .ranch-lightbox-caption p {
+        font-size: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-card,
+      .gallery-photo-button img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="ranch-gallery-page">
+
+  <!-- =====================================
+       HEADER AND NAVIGATION
+       ===================================== -->
+
+  <header class="site-header">
+    <div class="nav-container">
+
+      <a href="index.html" class="brand">
+        <img
+          src="images/logo.png"
+          alt="Prairie Wind Ranch logo"
+        >
+        <span>Prairie Wind Ranch</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav
+        class="nav-links"
+        id="navLinks"
+        aria-label="Main navigation"
+      >
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html" class="active" aria-current="page">
+          Gallery
+        </a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =====================================
+       GALLERY INTRODUCTION
+       ===================================== -->
+
+  <section class="gallery-introduction">
+
+    <span class="gallery-eyebrow">
+    
+  
+
+  </section>
+
+  <main class="gallery-main">
+
+    <!-- =====================================
+         SECTION 1 — THE ESTATE
+         ===================================== -->
+
+    <section class="gallery-category">
+
+      <div class="gallery-category-heading">
+        <span>01 — The Estate</span>
+        <h2>Welcome to Prairie Wind Ranch</h2>
+        <p>
+          Explore the character, elegance, and peaceful
+          atmosphere of our countryside estate.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="A Warm Welcome to Prairie Wind Ranch"
+            data-description="The grand entrance welcomes visitors to Prairie Wind Ranch. Framed by natural stone pillars, wooden gates, beautiful flowers, and the surrounding countryside, it introduces the welcoming character of our estate."
+          >
+            <img
+              src="images/about-prairie-wind.png"
+              alt="Ranch owners and horses approaching the entrance of Prairie Wind Ranch"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Our Beautiful Ranch Entrance</h3>
+            <p>
+              A welcoming entrance surrounded by flowers,
+              elegant architecture, horses, and countryside charm.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="The Prairie Wind Estate"
+            data-description="Our estate is surrounded by carefully maintained green lawns, landscaped gardens, and peaceful countryside scenery. The residence and its surroundings reflect the beauty and elegance of ranch living."
+          >
+            <img
+              src="images/the-prairie-estate.png"
+              alt="The landscaped Prairie Wind Ranch estate"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>The Countryside Estate</h3>
+            <p>
+              Beautiful landscapes, welcoming architecture,
+              and a peaceful setting at the heart of the ranch.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         SECTION 2 — EQUESTRIAN HERITAGE
+         ===================================== -->
+
+    <section class="gallery-category">
+
+      <div class="gallery-category-heading">
+        <span>02 — Equestrian Heritage</span>
+        <h2>Our Magnificent Horses & Stables</h2>
+        <p>
+          Horses are an essential part of the spirit
+          and tradition of Prairie Wind Ranch.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="Inside Our Equestrian Stables"
+            data-description="Our spacious wooden stables feature individual horse stalls, an open central walkway, warm lighting, and organized equestrian equipment. Each horse has a designated space, with daily attention to cleanliness, comfort, and care."
+          >
+            <img
+              src="images/horse-stables.png"
+              alt="Interior of the ranch stables with horses in individual wooden stalls"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Our Equestrian Stables</h3>
+            <p>
+              Beautiful wooden stalls, spacious walkways,
+              and a carefully organized environment
+              designed for the comfort of our horses.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="Horses of Prairie Wind Ranch"
+            data-description="Our horses bring beauty and energy to the ranch. Their designated paddocks provide space for movement and grazing, while their daily routines include appropriate feeding, fresh water, grooming, and attentive care."
+          >
+            <img
+              src="images/prairie-wind-ranch-banner.png"
+              alt="Magnificent horses standing near the landscaped ranch"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Our Beautiful Horses</h3>
+            <p>
+              Magnificent horses are at the heart
+              of Prairie Wind Ranch, representing
+              the elegance and freedom of equestrian life.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         SECTION 3 — FARM ANIMALS
+         ===================================== -->
+
+    <section class="gallery-category">
+
+      <div class="gallery-category-heading">
+        <span>03 — Life on the Farm</span>
+        <h2>Our Beloved Farm Animals</h2>
+        <p>
+          Our working ranch is home to a variety
+          of animals, each with its own designated
+          living and grazing areas.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="The Animals of Prairie Wind Ranch"
+            data-description="Meet the animals that make our ranch special: horses, cattle, goats, sheep, pigs, chickens, and ducks. Each species has its own suitable area, with access to appropriate shelter, feeding, fresh water, and regular care. The photograph celebrates the variety of animals found on our working ranch."
+          >
+            <img
+              src="images/prairie-animals.png"
+              alt="Horses, cattle, goats, sheep, pigs, chickens, and ducks at Prairie Wind Ranch"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Life Around the Ranch</h3>
+            <p>
+              From our gentle farm animals to
+              our magnificent horses, every animal
+              contributes to the character of
+              Prairie Wind Ranch.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="Our Chicken Coop"
+            data-description="Our chickens have a designated coop with suitable nesting boxes, perches, clean bedding, and feeding areas. Their daily care includes fresh water, appropriate food, and regular cleaning to maintain a comfortable environment."
+          >
+            <img
+              src="images/chicken-coop.png"
+              alt="The chicken coop at Prairie Wind Ranch"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Our Chicken Coop</h3>
+            <p>
+              A dedicated home for our chickens,
+              featuring comfortable nesting areas
+              and carefully maintained facilities.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="Our Pig Enclosure"
+            data-description="Our pigs live in a designated enclosure with suitable shelter, feeding areas, and space for natural behavior. Their living environment is maintained with regular cleaning and attentive daily care."
+          >
+            <img
+              src="images/pig-pen.png"
+              alt="The pig enclosure at Prairie Wind Ranch"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Our Pig Enclosure</h3>
+            <p>
+              A designated space for our pigs,
+              designed with suitable shelter,
+              feeding areas, and room to move.
+            </p>
+          </div>
+
+        </article>
+<!-- DUCK AND GEESE POND -->
+<article class="gallery-card">
+
+  <button
+    type="button"
+    class="gallery-photo-button"
+    data-title="Our Duck and Geese Pond"
+    data-description="Discover the peaceful freshwater pond at Prairie Wind Ranch, where our ducks, ducklings, and geese enjoy swimming, resting, and exploring. Surrounded by flowering gardens, natural rocks, and a gentle waterfall, this dedicated habitat supports their daily care and well-being."
+  >
+    <img
+      src="images/duck-and-geese-pond.png"
+      alt="Ducks, ducklings, and white geese beside their peaceful pond at Prairie Wind Ranch"
+      loading="lazy"
+    />
+  </button>
+
+  <div class="gallery-card-content">
+    <h3>Our Duck and Geese Pond</h3>
+
+    <p>
+      Our ducks and geese enjoy their own peaceful freshwater pond,
+      surrounded by flowering gardens and natural landscapes.
+      This carefully maintained habitat provides a comfortable
+      environment for swimming, resting, and exploring.
+    </p>
+  </div>
+
+</article>
+    </div>
+
+    </section>
+
+    <!-- =====================================
+         SECTION 4 — COUNTRYSIDE EXPERIENCES
+         ===================================== -->
+
+    <section class="gallery-category">
+
+      <div class="gallery-category-heading">
+        <span>04 — Beyond the Pastures</span>
+        <h2>The Beauty of Country Living</h2>
+        <p>
+          Discover the peaceful trails and memorable
+          scenery that make Prairie Wind Ranch special.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="The Prairie Autumn Promenade"
+            data-description="A peaceful horseback ride along our autumn woodland trail. Golden and red leaves, colorful flowers, a charming wooden bridge, and a flowing creek create a beautiful countryside scene. Two German Shepherd companions accompany the riders along the trail."
+          >
+            <img
+              src="images/prairie-autumn-promenade.png"
+              alt="Two horseback riders accompanied by German Shepherds on an autumn woodland trail"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>The Prairie Autumn Promenade</h3>
+            <p>
+              A breathtaking woodland trail
+              with autumn colors, flowing water,
+              horseback riders, and our
+              beloved German Shepherd companions.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="gallery-card">
+
+          <button
+            type="button"
+            class="gallery-photo-button"
+            data-title="Prairie Wind Ranch Beneath the Stars"
+            data-description="As night falls over Prairie Wind Ranch, warm lanterns illuminate the entrance and residence. The moon shines above the windmill, while the peaceful creek and surrounding pastures complete the beauty of the countryside after dark."
+          >
+            <img
+              src="images/prairie-wind-ranch-night.png"
+              alt="Prairie Wind Ranch illuminated beneath the moon and stars"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="gallery-card-content">
+            <h3>Peace Beneath the Stars</h3>
+            <p>
+              Warm lanterns, a beautiful moon,
+              peaceful pastures, and the timeless
+              beauty of Prairie Wind Ranch after dark.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+<!-- =====================================
+     SECTION 5 — OUR RANCH EXPERIENCE
+     ===================================== -->
+
+<section class="gallery-category" id="our-experience">
+
+  <div class="gallery-category-heading">
+    <span>05 — Memorable Ranch Experiences</span>
+
+    <h2>Our Ranch Experience</h2>
+
+    <p>
+      Discover unforgettable moments at Prairie Wind Ranch,
+      from peaceful horse-drawn carriage rides to the
+      dedicated care and transportation of our magnificent horses.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- HORSE-DRAWN CARRIAGE -->
+
+    <article class="gallery-card">
+
+      <button
+        type="button"
+        class="gallery-photo-button"
+        data-title="A Countryside Carriage Ride"
+        data-description="Experience the timeless charm of Prairie Wind Ranch aboard our elegant horse-drawn carriage. Travel along peaceful countryside paths surrounded by beautiful gardens, rolling pastures, and breathtaking ranch scenery."
+      >
+        <img
+          src="images/carriage-transport.png"
+          alt="A horse-drawn carriage traveling through Prairie Wind Ranch"
+          loading="lazy"
+        >
+      </button>
+
+      <div class="gallery-card-content">
+        <h3>A Countryside Carriage Ride</h3>
+
+        <p>
+          Enjoy the timeless elegance of a traditional
+          horse-drawn carriage ride through our beautiful
+          countryside estate, surrounded by peaceful
+          landscapes and breathtaking scenery.
+        </p>
+      </div>
+
+    </article>
+
+    <!-- HORSE TRANSPORTATION -->
+
+    <article class="gallery-card">
+
+      <button
+        type="button"
+        class="gallery-photo-button"
+        data-title="Our Equestrian Transportation"
+        data-description="At Prairie Wind Ranch, our horses travel in a dedicated horse transportation trailer designed for safe loading, comfortable journeys, and attentive care. Our transportation equipment reflects our commitment to the well-being of our horses."
+      >
+        <img
+          src="images/our-experience.png"
+          alt="A black horse inside the Prairie Wind Ranch transportation trailer"
+          loading="lazy"
+        >
+      </button>
+
+      <div class="gallery-card-content">
+        <h3>Our Equestrian Transportation</h3>
+
+        <p>
+          Our dedicated horse transportation trailer
+          provides a carefully designed environment
+          for transporting our horses, reflecting
+          our commitment to their comfort and well-being.
+        </p>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+  </main>
+
+  <!-- =====================================
+       LIGHTBOX
+       ===================================== -->
+
+  <div
+    class="ranch-lightbox"
+    id="ranchLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Ranch photograph viewer"
+    aria-hidden="true"
+  >
+
+    <button
+      type="button"
+      class="ranch-lightbox-close"
+      id="lightboxClose"
+      aria-label="Close photograph"
+    >
+      &times;
+    </button>
+
+    <button
+      type="button"
+      class="ranch-lightbox-arrow ranch-lightbox-prev"
+      id="lightboxPrev"
+      aria-label="Previous photograph"
+    >
+      &#10094;
+    </button>
+
+    <div class="ranch-lightbox-content">
+
+      <img
+        class="ranch-lightbox-image"
+        id="lightboxImage"
+        src=""
+        alt=""
+      >
+
+      <div class="ranch-lightbox-caption">
+
+        <h3 id="lightboxTitle"></h3>
+
+        <p id="lightboxDescription"></p>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="ranch-lightbox-arrow ranch-lightbox-next"
+      id="lightboxNext"
+      aria-label="Next photograph"
+    >
+      &#10095;
+    </button>
+
+  </div>
+
+  <!-- =====================================
+       FOOTER
+       ===================================== -->
+
+  <footer class="gallery-footer">
+    <p>
+      &copy; 2026 Prairie Wind Ranch.
+      All Rights Reserved.
+    </p>
+    <p>
+      Where Countryside Beauty Meets Timeless Elegance.
+    </p>
+  </footer>
+
+  <!-- =====================================
+       COMPLETE GALLERY JAVASCRIPT
+       ===================================== -->
+
+  <script>
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      /* MOBILE NAVIGATION */
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+
+          const isOpen = navLinks.classList.toggle("active");
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+          );
+
+          menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+          );
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+
+          link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.setAttribute(
+              "aria-label",
+              "Open navigation menu"
+            );
+
+          });
+
+        });
+
+      }
+
+      /* LIGHTBOX ELEMENTS */
+
+      const photoButtons = Array.from(
+        document.querySelectorAll(".gallery-photo-button")
+      );
+
+      const lightbox = document.getElementById("ranchLightbox");
+      const lightboxImage = document.getElementById("lightboxImage");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxDescription =
+        document.getElementById("lightboxDescription");
+
+      const closeButton = document.getElementById("lightboxClose");
+      const prevButton = document.getElementById("lightboxPrev");
+      const nextButton = document.getElementById("lightboxNext");
+
+      let currentIndex = 0;
+      let previousFocus = null;
+
+      function displayPhoto(index) {
+
+        if (!photoButtons.length) return;
+
+        currentIndex =
+          (index + photoButtons.length) % photoButtons.length;
+
+        const selectedButton = photoButtons[currentIndex];
+        const selectedImage = selectedButton.querySelector("img");
+
+        lightboxImage.src = selectedImage.getAttribute("src");
+        lightboxImage.alt = selectedImage.alt;
+
+        lightboxTitle.textContent =
+          selectedButton.dataset.title || "";
+
+        lightboxDescription.textContent =
+          selectedButton.dataset.description || "";
+
+      }
+
+      function openLightbox(index) {
+
+        previousFocus = document.activeElement;
+
+        displayPhoto(index);
+
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+      }
+
+      function closeLightbox() {
+
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        lightboxImage.removeAttribute("src");
+
+        if (previousFocus && previousFocus.focus) {
+          previousFocus.focus();
+        }
+
+      }
+
+      photoButtons.forEach(function (button, index) {
+
+        button.addEventListener("click", function () {
+          openLightbox(index);
+        });
+
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+
+      prevButton.addEventListener("click", function () {
+        displayPhoto(currentIndex - 1);
+      });
+
+      nextButton.addEventListener("click", function () {
+        displayPhoto(currentIndex + 1);
+      });
+
+      lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+
+      });
+
+      document.addEventListener("keydown", function (event) {
+
+        if (!lightbox.classList.contains("is-open")) {
+          return;
+        }
+
+        if (event.key === "Escape") {
+          closeLightbox();
+        }
+
+        if (event.key === "ArrowLeft") {
+          displayPhoto(currentIndex - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+          displayPhoto(currentIndex + 1);
+        }
+
+        if (event.key === "Tab") {
+
+          const focusable = [
+            closeButton,
+            prevButton,
+            nextButton
+          ];
+
+          const current = focusable.indexOf(document.activeElement);
+
+          if (event.shiftKey && current === 0) {
+            event.preventDefault();
+            nextButton.focus();
+          } else if (!event.shiftKey && current === 2) {
+            event.preventDefault();
+            closeButton.focus();
+          }
+
+        }
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
